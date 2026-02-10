@@ -1,7 +1,11 @@
 import { Phone, Mail, MapPin, Instagram } from "lucide-react";
 import bgContact from "@/assets/bg-contact.jpg";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const ContactSection = () => {
+  const { ref: titleRef, isVisible: titleVisible } = useScrollReveal();
+  const { ref: cardsRef, isVisible: cardsVisible } = useScrollReveal();
+
   return (
     <section id="contato" className="relative section-padding overflow-hidden">
       <div
@@ -13,64 +17,95 @@ const ContactSection = () => {
       <div className="absolute inset-0 bg-gradient-to-b from-[hsl(0,0%,100%,0.93)] to-[hsl(0,0%,100%,0.96)]" />
 
       <div className="relative z-10 container-site">
-        <div className="text-center mb-12">
+        <div
+          ref={titleRef}
+          className={`text-center mb-12 transition-all duration-700 ${titleVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+        >
           <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
             Entre em contato
           </h2>
-          <div className="w-16 h-1 bg-secondary mx-auto mb-6 rounded-full" />
+          <div className={`w-16 h-1 bg-secondary mx-auto mb-6 rounded-full transition-all duration-700 delay-300 ${titleVisible ? "scale-x-100" : "scale-x-0"}`} />
           <p className="text-muted-foreground max-w-xl mx-auto text-lg">
             Estamos prontos para atender você. Fale conosco pelo WhatsApp ou visite nossa loja.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-          <a
-            href="https://wa.me/5544999652193"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 text-center hover:shadow-md hover:-translate-y-1 transition-all duration-300 group"
-          >
-            <div className="w-14 h-14 bg-whatsapp/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-whatsapp/20 transition-colors">
-              <Phone className="text-whatsapp" size={24} />
-            </div>
-            <h3 className="font-heading font-semibold text-foreground mb-1">WhatsApp</h3>
-            <p className="text-muted-foreground text-sm">(44) 9 9965-2193</p>
-          </a>
+        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+          {[
+            {
+              href: "https://wa.me/5544999652193",
+              external: true,
+              icon: Phone,
+              iconBg: "bg-whatsapp/10 group-hover:bg-whatsapp/20",
+              iconColor: "text-whatsapp",
+              title: "WhatsApp",
+              text: "(44) 9 9965-2193",
+            },
+            {
+              href: "mailto:atacadaodasbaterias695@gmail.com",
+              external: false,
+              icon: Mail,
+              iconBg: "bg-primary/10 group-hover:bg-primary/20",
+              iconColor: "text-primary",
+              title: "E-mail",
+              text: "atacadaodasbaterias695@gmail.com",
+              breakAll: true,
+            },
+            {
+              href: undefined,
+              icon: MapPin,
+              iconBg: "bg-primary/10",
+              iconColor: "text-primary",
+              title: "Endereço",
+              html: "Av. Presidente John Kennedy, 197<br />Lar Paraná - Campo Mourão/PR",
+            },
+            {
+              href: "https://www.instagram.com/atacadao.das.bateriasc.mourao?igsh=MTczZjVhNmtzZnUxeg%3D%3D&utm_source=qr",
+              external: true,
+              icon: Instagram,
+              iconBg: "bg-secondary/10 group-hover:bg-secondary/20",
+              iconColor: "text-secondary-foreground",
+              title: "Instagram",
+              text: "@atacadao.das.bateriasc.mourao",
+            },
+          ].map((item, i) => {
+            const content = (
+              <>
+                <div className={`w-14 h-14 ${item.iconBg} rounded-full flex items-center justify-center mx-auto mb-4 transition-colors`}>
+                  <item.icon className={item.iconColor} size={24} />
+                </div>
+                <h3 className="font-heading font-semibold text-foreground mb-1">{item.title}</h3>
+                {item.html ? (
+                  <p className="text-muted-foreground text-sm" dangerouslySetInnerHTML={{ __html: item.html }} />
+                ) : (
+                  <p className={`text-muted-foreground text-sm ${item.breakAll ? "break-all" : ""}`}>{item.text}</p>
+                )}
+              </>
+            );
 
-          <a
-            href="mailto:atacadaodasbaterias695@gmail.com"
-            className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 text-center hover:shadow-md hover:-translate-y-1 transition-all duration-300 group"
-          >
-            <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
-              <Mail className="text-primary" size={24} />
-            </div>
-            <h3 className="font-heading font-semibold text-foreground mb-1">E-mail</h3>
-            <p className="text-muted-foreground text-sm break-all">atacadaodasbaterias695@gmail.com</p>
-          </a>
+            const className = `bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 text-center hover:shadow-md hover:-translate-y-2 transition-all duration-300 group ${cardsVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`;
 
-          <div className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 text-center">
-            <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <MapPin className="text-primary" size={24} />
-            </div>
-            <h3 className="font-heading font-semibold text-foreground mb-1">Endereço</h3>
-            <p className="text-muted-foreground text-sm">
-              Av. Presidente John Kennedy, 197<br />
-              Lar Paraná - Campo Mourão/PR
-            </p>
-          </div>
-
-          <a
-            href="https://www.instagram.com/atacadao.das.bateriasc.mourao?igsh=MTczZjVhNmtzZnUxeg%3D%3D&utm_source=qr"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 text-center hover:shadow-md hover:-translate-y-1 transition-all duration-300 group"
-          >
-            <div className="w-14 h-14 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary/20 transition-colors">
-              <Instagram className="text-secondary-foreground" size={24} />
-            </div>
-            <h3 className="font-heading font-semibold text-foreground mb-1">Instagram</h3>
-            <p className="text-muted-foreground text-sm">@atacadao.das.bateriasc.mourao</p>
-          </a>
+            return item.href ? (
+              <a
+                key={item.title}
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+                className={className}
+                style={{ transitionDelay: cardsVisible ? `${i * 120}ms` : "0ms" }}
+              >
+                {content}
+              </a>
+            ) : (
+              <div
+                key={item.title}
+                className={className}
+                style={{ transitionDelay: cardsVisible ? `${i * 120}ms` : "0ms" }}
+              >
+                {content}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

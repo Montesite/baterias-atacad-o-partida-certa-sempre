@@ -19,24 +19,24 @@ const HeroSection = () => {
 
       {/* Content */}
       <div className="relative z-10 container-site px-4 md:px-8 text-center">
-        <div className="max-w-3xl mx-auto animate-fade-in-up">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-heading font-black text-primary-foreground mb-4 leading-tight">
+        <div className="max-w-3xl mx-auto">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-heading font-black text-primary-foreground mb-4 leading-tight animate-fade-in-up">
             Atacadão das
             <span className="text-secondary block">Baterias</span>
           </h1>
-          <h2 className="text-lg md:text-2xl text-primary-foreground/80 font-body mb-4 max-w-xl mx-auto">
+          <h2 className="text-lg md:text-2xl text-primary-foreground/80 font-body mb-4 max-w-xl mx-auto opacity-0 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
             Soluções em energia para veículos com qualidade, preço justo e atendimento de confiança em Campo Mourão
           </h2>
-          <p className="text-xl md:text-2xl text-secondary font-heading font-semibold italic mb-10">
+          <p className="text-xl md:text-2xl text-secondary font-heading font-semibold italic mb-10 opacity-0 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
             ⚡ Partida garantida em qualquer momento
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center opacity-0 animate-fade-in-up" style={{ animationDelay: "0.6s" }}>
             <a
               href="https://wa.me/5544999652193"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-secondary text-secondary-foreground font-heading font-bold text-lg rounded-lg hover:brightness-110 transition-all shadow-lg"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-secondary text-secondary-foreground font-heading font-bold text-lg rounded-lg hover:brightness-110 hover:scale-105 transition-all duration-300 shadow-lg"
             >
               <Phone size={20} />
               Solicitar orçamento
@@ -47,7 +47,7 @@ const HeroSection = () => {
                 e.preventDefault();
                 document.querySelector("#sobre")?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary-foreground/10 text-primary-foreground border border-primary-foreground/30 font-heading font-semibold text-lg rounded-lg hover:bg-primary-foreground/20 transition-all"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary-foreground/10 text-primary-foreground border border-primary-foreground/30 font-heading font-semibold text-lg rounded-lg hover:bg-primary-foreground/20 hover:scale-105 transition-all duration-300"
             >
               Conheça a loja
             </a>
