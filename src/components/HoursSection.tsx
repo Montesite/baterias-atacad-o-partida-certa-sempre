@@ -1,5 +1,6 @@
 import { Clock } from "lucide-react";
 import bgHours from "@/assets/bg-hours.jpg";
+import batteriesVariety from "@/assets/batteries-variety.jpg";
 
 const schedule = [
   { days: "Segunda a sexta", hours: "08:00 às 18:00" },
@@ -26,21 +27,29 @@ const HoursSection = () => {
           <div className="w-16 h-1 bg-secondary mx-auto rounded-full" />
         </div>
 
-        <div className="max-w-lg mx-auto bg-primary-foreground/10 backdrop-blur-sm rounded-2xl border border-primary-foreground/15 overflow-hidden">
-          {schedule.map((item, i) => (
-            <div
-              key={item.days}
-              className={`flex items-center justify-between py-5 px-6 ${
-                i < schedule.length - 1 ? "border-b border-primary-foreground/10" : ""
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <Clock className="text-secondary" size={20} />
-                <span className="text-primary-foreground font-medium">{item.days}</span>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center max-w-4xl mx-auto">
+          <img
+            src={batteriesVariety}
+            alt="Grande variedade de baterias automotivas disponíveis"
+            className="rounded-2xl shadow-lg w-full h-[280px] object-cover"
+          />
+
+          <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-2xl border border-primary-foreground/15 overflow-hidden">
+            {schedule.map((item, i) => (
+              <div
+                key={item.days}
+                className={`flex items-center justify-between py-5 px-6 ${
+                  i < schedule.length - 1 ? "border-b border-primary-foreground/10" : ""
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <Clock className="text-secondary" size={20} />
+                  <span className="text-primary-foreground font-medium">{item.days}</span>
+                </div>
+                <span className="text-primary-foreground/80 font-heading font-semibold">{item.hours}</span>
               </div>
-              <span className="text-primary-foreground/80 font-heading font-semibold">{item.hours}</span>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

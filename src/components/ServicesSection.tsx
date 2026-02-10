@@ -1,5 +1,7 @@
 import { Battery, Car, Truck, Wrench, Zap, HeadphonesIcon } from "lucide-react";
 import bgServices from "@/assets/bg-services.jpg";
+import batteryProduct from "@/assets/battery-product.jpg";
+import batteryTest from "@/assets/battery-test.jpg";
 
 const services = [
   { icon: Battery, title: "Baterias automotivas", desc: "Para carros de passeio de todas as marcas e modelos." },
@@ -30,6 +32,20 @@ const ServicesSection = () => {
           <p className="text-primary-foreground/70 max-w-xl mx-auto text-lg">
             Atuamos no mercado de baterias com soluções completas para o seu veículo.
           </p>
+        </div>
+
+        {/* Images showcase */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+          <img
+            src={batteryProduct}
+            alt="Bateria automotiva nova de alta qualidade"
+            className="rounded-xl w-full h-[260px] object-cover shadow-lg"
+          />
+          <img
+            src={batteryTest}
+            alt="Teste de voltagem em bateria com multímetro"
+            className="rounded-xl w-full h-[260px] object-cover shadow-lg"
+          />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
