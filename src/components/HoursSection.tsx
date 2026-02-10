@@ -25,26 +25,26 @@ const HoursSection = () => {
       <div className="relative z-10 container-site">
         <div
           ref={titleRef}
-          className={`text-center mb-12 transition-all duration-700 ${titleVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+          className={`text-center mb-12 duration-1000 ease-bounce transition-all ${titleVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
         >
           <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
             Horário de funcionamento
           </h2>
-          <div className={`w-16 h-1 bg-secondary mx-auto rounded-full transition-all duration-700 delay-300 ${titleVisible ? "scale-x-100" : "scale-x-0"}`} />
+          <div className={`w-16 h-1 bg-secondary mx-auto rounded-full duration-900 ease-bounce transition-all delay-300 ${titleVisible ? "scale-x-100" : "scale-x-0"}`} />
         </div>
 
         <div
           ref={cardRef}
-          className={`max-w-lg mx-auto transition-all duration-700 delay-200 ${cardVisible ? "opacity-100 scale-100" : "opacity-0 scale-95"}`}
+          className={`max-w-lg mx-auto duration-1000 ease-bounce transition-all delay-200 ${cardVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"}`}
         >
           <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-2xl border border-primary-foreground/15 overflow-hidden">
             {schedule.map((item, i) => (
               <div
                 key={item.days}
-                className={`flex items-center justify-between py-5 px-6 transition-all duration-500 ${
+                className={`flex items-center justify-between py-5 px-6 duration-700 ease-bounce transition-all ${
                   i < schedule.length - 1 ? "border-b border-primary-foreground/10" : ""
-                } ${cardVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-6"}`}
-                style={{ transitionDelay: cardVisible ? `${300 + i * 150}ms` : "0ms" }}
+                } ${cardVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"}`}
+                style={{ transitionDelay: cardVisible ? `${400 + i * 200}ms` : "0ms" }}
               >
                 <div className="flex items-center gap-3">
                   <Clock className="text-secondary animate-float" size={20} />

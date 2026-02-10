@@ -19,12 +19,12 @@ const ContactSection = () => {
       <div className="relative z-10 container-site">
         <div
           ref={titleRef}
-          className={`text-center mb-12 transition-all duration-700 ${titleVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+          className={`text-center mb-12 duration-1000 ease-bounce transition-all ${titleVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
         >
           <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
             Entre em contato
           </h2>
-          <div className={`w-16 h-1 bg-secondary mx-auto mb-6 rounded-full transition-all duration-700 delay-300 ${titleVisible ? "scale-x-100" : "scale-x-0"}`} />
+          <div className={`w-16 h-1 bg-secondary mx-auto mb-6 rounded-full duration-900 ease-bounce transition-all delay-300 ${titleVisible ? "scale-x-100" : "scale-x-0"}`} />
           <p className="text-muted-foreground max-w-xl mx-auto text-lg">
             Estamos prontos para atender você. Fale conosco pelo WhatsApp ou visite nossa loja.
           </p>
@@ -83,7 +83,7 @@ const ContactSection = () => {
               </>
             );
 
-            const className = `bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 text-center hover:shadow-md hover:-translate-y-2 transition-all duration-300 group ${cardsVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`;
+            const className = `bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 text-center hover:shadow-md hover:-translate-y-2 duration-500 ease-bounce transition-all group ${cardsVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-10 scale-95"}`;
 
             return item.href ? (
               <a
@@ -92,7 +92,7 @@ const ContactSection = () => {
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noopener noreferrer" : undefined}
                 className={className}
-                style={{ transitionDelay: cardsVisible ? `${i * 120}ms` : "0ms" }}
+                style={{ transitionDelay: cardsVisible ? `${i * 150}ms` : "0ms" }}
               >
                 {content}
               </a>
@@ -100,7 +100,7 @@ const ContactSection = () => {
               <div
                 key={item.title}
                 className={className}
-                style={{ transitionDelay: cardsVisible ? `${i * 120}ms` : "0ms" }}
+                style={{ transitionDelay: cardsVisible ? `${i * 150}ms` : "0ms" }}
               >
                 {content}
               </div>
