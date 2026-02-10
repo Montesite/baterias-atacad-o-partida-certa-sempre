@@ -1,5 +1,6 @@
 import { ShieldCheck, DollarSign, Users, Sparkles } from "lucide-react";
 import bgAbout from "@/assets/bg-about.jpg";
+import mechanicImg from "@/assets/mechanic-battery.jpg";
 
 const values = [
   { icon: ShieldCheck, title: "Qualidade em primeiro lugar", desc: "Trabalhamos com as melhores marcas do mercado." },
@@ -25,18 +26,30 @@ const AboutSection = () => {
             Sobre a empresa
           </h2>
           <div className="w-16 h-1 bg-secondary mx-auto mb-6 rounded-full" />
-          <p className="text-muted-foreground max-w-2xl mx-auto text-lg leading-relaxed">
-            O Atacadão das Baterias tem como objetivo oferecer sempre o melhor para nossos clientes, 
-            desde um atendimento de excelência até a melhor qualidade em baterias para seu veículo.
-          </p>
         </div>
 
-        <div className="bg-card/90 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-sm border border-border mb-12">
-          <h3 className="text-xl font-heading font-bold text-foreground mb-4">Nossa missão</h3>
-          <p className="text-muted-foreground leading-relaxed text-lg">
-            Fornecer baterias de qualidade com preços competitivos, agilidade e confiança, 
-            garantindo soluções eficientes em energia para veículos.
-          </p>
+        {/* About content with image */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-16">
+          <div className="order-2 lg:order-1">
+            <p className="text-muted-foreground text-lg leading-relaxed mb-6">
+              O Atacadão das Baterias tem como objetivo oferecer sempre o melhor para nossos clientes, 
+              desde um atendimento de excelência até a melhor qualidade em baterias para seu veículo.
+            </p>
+            <div className="bg-card/90 backdrop-blur-sm rounded-2xl p-8 shadow-sm border border-border">
+              <h3 className="text-xl font-heading font-bold text-foreground mb-4">Nossa missão</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                Fornecer baterias de qualidade com preços competitivos, agilidade e confiança, 
+                garantindo soluções eficientes em energia para veículos.
+              </p>
+            </div>
+          </div>
+          <div className="order-1 lg:order-2">
+            <img
+              src={mechanicImg}
+              alt="Profissional segurando bateria automotiva na oficina"
+              className="rounded-2xl shadow-lg w-full h-[350px] object-cover"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
