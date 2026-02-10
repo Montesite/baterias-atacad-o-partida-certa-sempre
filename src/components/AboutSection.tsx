@@ -11,11 +11,13 @@ const values = [
 const AboutSection = () => {
   return (
     <section id="sobre" className="relative section-padding overflow-hidden">
-      {/* Background image */}
-      <div className="absolute inset-0">
-        <img src={bgAbout} alt="Baterias em prateleira" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[hsl(0,0%,100%,0.92)] to-[hsl(0,0%,100%,0.95)]" />
-      </div>
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-fixed"
+        style={{ backgroundImage: `url(${bgAbout})` }}
+        role="img"
+        aria-label="Baterias em prateleira"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[hsl(0,0%,100%,0.92)] to-[hsl(0,0%,100%,0.95)]" />
 
       <div className="relative z-10 container-site">
         <div className="text-center mb-12">

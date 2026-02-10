@@ -4,11 +4,13 @@ import bgContact from "@/assets/bg-contact.jpg";
 const ContactSection = () => {
   return (
     <section id="contato" className="relative section-padding overflow-hidden">
-      {/* Background image */}
-      <div className="absolute inset-0">
-        <img src={bgContact} alt="Motor de carro com bateria" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[hsl(0,0%,100%,0.93)] to-[hsl(0,0%,100%,0.96)]" />
-      </div>
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-fixed"
+        style={{ backgroundImage: `url(${bgContact})` }}
+        role="img"
+        aria-label="Motor de carro com bateria"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[hsl(0,0%,100%,0.93)] to-[hsl(0,0%,100%,0.96)]" />
 
       <div className="relative z-10 container-site">
         <div className="text-center mb-12">

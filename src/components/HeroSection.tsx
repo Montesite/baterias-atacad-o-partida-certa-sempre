@@ -8,15 +8,14 @@ const HeroSection = () => {
       className="relative min-h-[600px] md:min-h-[700px] flex items-center justify-center"
       style={{ marginTop: "80px" }}
     >
-      {/* Background */}
-      <div className="absolute inset-0">
-        <img
-          src={heroBg}
-          alt="Interior da loja Atacadão das Baterias com prateleiras de baterias"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[hsl(215,85%,15%,0.92)] to-[hsl(215,85%,20%,0.8)]" />
-      </div>
+      {/* Parallax Background */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-fixed"
+        style={{ backgroundImage: `url(${heroBg})` }}
+        role="img"
+        aria-label="Interior da loja Atacadão das Baterias com prateleiras de baterias"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-[hsl(215,85%,15%,0.92)] to-[hsl(215,85%,20%,0.8)]" />
 
       {/* Content */}
       <div className="relative z-10 container-site px-4 md:px-8 text-center">
