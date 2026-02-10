@@ -24,14 +24,14 @@ const HeroSection = () => {
             Atacadão das
             <span className="text-secondary block">Baterias</span>
           </h1>
-          <h2 className="text-lg md:text-2xl text-primary-foreground/80 font-body mb-4 max-w-xl mx-auto opacity-0 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+          <h2 className="text-lg md:text-2xl text-primary-foreground/80 font-body mb-4 max-w-xl mx-auto opacity-0 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
             Soluções em energia para veículos com qualidade, preço justo e atendimento de confiança em Campo Mourão
           </h2>
-          <p className="text-xl md:text-2xl text-secondary font-heading font-semibold italic mb-10 opacity-0 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
+          <p className="text-xl md:text-2xl text-secondary font-heading font-semibold italic mb-10 opacity-0 animate-fade-in-up" style={{ animationDelay: "0.6s" }}>
             ⚡ Partida garantida em qualquer momento
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center opacity-0 animate-fade-in-up" style={{ animationDelay: "0.6s" }}>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center opacity-0 animate-fade-in-up" style={{ animationDelay: "0.9s" }}>
             <a
               href="https://wa.me/5544999652193"
               target="_blank"
