@@ -10,11 +10,13 @@ const schedule = [
 const HoursSection = () => {
   return (
     <section id="horarios" className="relative section-padding overflow-hidden">
-      {/* Background image */}
-      <div className="absolute inset-0">
-        <img src={bgHours} alt="Interior de loja de baterias" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[hsl(215,85%,12%,0.85)] to-[hsl(215,85%,8%,0.92)]" />
-      </div>
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-fixed"
+        style={{ backgroundImage: `url(${bgHours})` }}
+        role="img"
+        aria-label="Interior de loja de baterias"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[hsl(215,85%,12%,0.85)] to-[hsl(215,85%,8%,0.92)]" />
 
       <div className="relative z-10 container-site">
         <div className="text-center mb-12">

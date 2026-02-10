@@ -13,11 +13,13 @@ const services = [
 const ServicesSection = () => {
   return (
     <section id="servicos" className="relative section-padding overflow-hidden">
-      {/* Background image */}
-      <div className="absolute inset-0">
-        <img src={bgServices} alt="Mecânico instalando bateria" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[hsl(215,85%,15%,0.88)] to-[hsl(215,85%,10%,0.93)]" />
-      </div>
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-fixed"
+        style={{ backgroundImage: `url(${bgServices})` }}
+        role="img"
+        aria-label="Mecânico instalando bateria"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[hsl(215,85%,15%,0.88)] to-[hsl(215,85%,10%,0.93)]" />
 
       <div className="relative z-10 container-site">
         <div className="text-center mb-12">
