@@ -1,4 +1,5 @@
 import { ShieldCheck, DollarSign, Users, Sparkles } from "lucide-react";
+import bgAbout from "@/assets/bg-about.jpg";
 
 const values = [
   { icon: ShieldCheck, title: "Qualidade em primeiro lugar", desc: "Trabalhamos com as melhores marcas do mercado." },
@@ -9,8 +10,14 @@ const values = [
 
 const AboutSection = () => {
   return (
-    <section id="sobre" className="section-padding bg-muted">
-      <div className="container-site">
+    <section id="sobre" className="relative section-padding overflow-hidden">
+      {/* Background image */}
+      <div className="absolute inset-0">
+        <img src={bgAbout} alt="Baterias em prateleira" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[hsl(0,0%,100%,0.92)] to-[hsl(0,0%,100%,0.95)]" />
+      </div>
+
+      <div className="relative z-10 container-site">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
             Sobre a empresa
@@ -22,7 +29,7 @@ const AboutSection = () => {
           </p>
         </div>
 
-        <div className="bg-card rounded-2xl p-8 md:p-12 shadow-sm border border-border mb-12">
+        <div className="bg-card/90 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-sm border border-border mb-12">
           <h3 className="text-xl font-heading font-bold text-foreground mb-4">Nossa missão</h3>
           <p className="text-muted-foreground leading-relaxed text-lg">
             Fornecer baterias de qualidade com preços competitivos, agilidade e confiança, 
@@ -34,7 +41,7 @@ const AboutSection = () => {
           {values.map((val) => (
             <div
               key={val.title}
-              className="bg-card rounded-xl p-6 text-center shadow-sm border border-border hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+              className="bg-card/90 backdrop-blur-sm rounded-xl p-6 text-center shadow-sm border border-border hover:shadow-md hover:-translate-y-1 transition-all duration-300"
             >
               <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <val.icon className="text-primary" size={28} />

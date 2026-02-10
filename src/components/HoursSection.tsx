@@ -1,4 +1,5 @@
 import { Clock } from "lucide-react";
+import bgHours from "@/assets/bg-hours.jpg";
 
 const schedule = [
   { days: "Segunda a sexta", hours: "08:00 às 18:00" },
@@ -8,8 +9,14 @@ const schedule = [
 
 const HoursSection = () => {
   return (
-    <section id="horarios" className="section-padding bg-primary">
-      <div className="container-site">
+    <section id="horarios" className="relative section-padding overflow-hidden">
+      {/* Background image */}
+      <div className="absolute inset-0">
+        <img src={bgHours} alt="Interior de loja de baterias" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[hsl(215,85%,12%,0.85)] to-[hsl(215,85%,8%,0.92)]" />
+      </div>
+
+      <div className="relative z-10 container-site">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
             Horário de funcionamento
@@ -17,12 +24,12 @@ const HoursSection = () => {
           <div className="w-16 h-1 bg-secondary mx-auto rounded-full" />
         </div>
 
-        <div className="max-w-lg mx-auto">
+        <div className="max-w-lg mx-auto bg-primary-foreground/10 backdrop-blur-sm rounded-2xl border border-primary-foreground/15 overflow-hidden">
           {schedule.map((item, i) => (
             <div
               key={item.days}
               className={`flex items-center justify-between py-5 px-6 ${
-                i < schedule.length - 1 ? "border-b border-primary-foreground/15" : ""
+                i < schedule.length - 1 ? "border-b border-primary-foreground/10" : ""
               }`}
             >
               <div className="flex items-center gap-3">

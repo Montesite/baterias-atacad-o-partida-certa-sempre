@@ -1,9 +1,16 @@
 import { Phone, Mail, MapPin, Instagram } from "lucide-react";
+import bgContact from "@/assets/bg-contact.jpg";
 
 const ContactSection = () => {
   return (
-    <section id="contato" className="section-padding bg-muted">
-      <div className="container-site">
+    <section id="contato" className="relative section-padding overflow-hidden">
+      {/* Background image */}
+      <div className="absolute inset-0">
+        <img src={bgContact} alt="Motor de carro com bateria" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[hsl(0,0%,100%,0.93)] to-[hsl(0,0%,100%,0.96)]" />
+      </div>
+
+      <div className="relative z-10 container-site">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
             Entre em contato
@@ -19,7 +26,7 @@ const ContactSection = () => {
             href="https://wa.me/5544999652193"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-card border border-border rounded-xl p-6 text-center hover:shadow-md hover:-translate-y-1 transition-all duration-300 group"
+            className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 text-center hover:shadow-md hover:-translate-y-1 transition-all duration-300 group"
           >
             <div className="w-14 h-14 bg-whatsapp/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-whatsapp/20 transition-colors">
               <Phone className="text-whatsapp" size={24} />
@@ -30,7 +37,7 @@ const ContactSection = () => {
 
           <a
             href="mailto:atacadaodasbaterias695@gmail.com"
-            className="bg-card border border-border rounded-xl p-6 text-center hover:shadow-md hover:-translate-y-1 transition-all duration-300 group"
+            className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 text-center hover:shadow-md hover:-translate-y-1 transition-all duration-300 group"
           >
             <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
               <Mail className="text-primary" size={24} />
@@ -39,7 +46,7 @@ const ContactSection = () => {
             <p className="text-muted-foreground text-sm break-all">atacadaodasbaterias695@gmail.com</p>
           </a>
 
-          <div className="bg-card border border-border rounded-xl p-6 text-center">
+          <div className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 text-center">
             <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
               <MapPin className="text-primary" size={24} />
             </div>
@@ -54,7 +61,7 @@ const ContactSection = () => {
             href="https://www.instagram.com/atacadao.das.bateriasc.mourao?igsh=MTczZjVhNmtzZnUxeg%3D%3D&utm_source=qr"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-card border border-border rounded-xl p-6 text-center hover:shadow-md hover:-translate-y-1 transition-all duration-300 group"
+            className="bg-card/90 backdrop-blur-sm border border-border rounded-xl p-6 text-center hover:shadow-md hover:-translate-y-1 transition-all duration-300 group"
           >
             <div className="w-14 h-14 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary/20 transition-colors">
               <Instagram className="text-secondary-foreground" size={24} />

@@ -1,4 +1,5 @@
 import { Battery, Car, Truck, Wrench, Zap, HeadphonesIcon } from "lucide-react";
+import bgServices from "@/assets/bg-services.jpg";
 
 const services = [
   { icon: Battery, title: "Baterias automotivas", desc: "Para carros de passeio de todas as marcas e modelos." },
@@ -11,14 +12,20 @@ const services = [
 
 const ServicesSection = () => {
   return (
-    <section id="servicos" className="section-padding bg-background">
-      <div className="container-site">
+    <section id="servicos" className="relative section-padding overflow-hidden">
+      {/* Background image */}
+      <div className="absolute inset-0">
+        <img src={bgServices} alt="Mecânico instalando bateria" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[hsl(215,85%,15%,0.88)] to-[hsl(215,85%,10%,0.93)]" />
+      </div>
+
+      <div className="relative z-10 container-site">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
+          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
             Nossos serviços
           </h2>
           <div className="w-16 h-1 bg-secondary mx-auto mb-6 rounded-full" />
-          <p className="text-muted-foreground max-w-xl mx-auto text-lg">
+          <p className="text-primary-foreground/70 max-w-xl mx-auto text-lg">
             Atuamos no mercado de baterias com soluções completas para o seu veículo.
           </p>
         </div>
@@ -27,13 +34,13 @@ const ServicesSection = () => {
           {services.map((svc) => (
             <div
               key={svc.title}
-              className="group relative bg-card border border-border rounded-xl p-8 hover:border-primary/30 hover:shadow-lg transition-all duration-300"
+              className="group bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/15 rounded-xl p-8 hover:bg-primary-foreground/15 hover:border-secondary/40 transition-all duration-300"
             >
               <div className="w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-secondary/30 transition-colors">
-                <svc.icon className="text-secondary-foreground" size={24} />
+                <svc.icon className="text-secondary" size={24} />
               </div>
-              <h3 className="font-heading font-semibold text-foreground text-lg mb-2">{svc.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">{svc.desc}</p>
+              <h3 className="font-heading font-semibold text-primary-foreground text-lg mb-2">{svc.title}</h3>
+              <p className="text-primary-foreground/60 text-sm leading-relaxed">{svc.desc}</p>
             </div>
           ))}
         </div>
