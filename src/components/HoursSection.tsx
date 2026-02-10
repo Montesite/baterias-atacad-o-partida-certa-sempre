@@ -1,6 +1,5 @@
 import { Clock } from "lucide-react";
 import bgHours from "@/assets/bg-hours.jpg";
-import batteriesVariety from "@/assets/batteries-variety.jpg";
 
 const schedule = [
   { days: "Segunda a sexta", hours: "08:00 às 18:00" },
@@ -27,12 +26,7 @@ const HoursSection = () => {
           <div className="w-16 h-1 bg-secondary mx-auto rounded-full" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center max-w-4xl mx-auto">
-          <img
-            src={batteriesVariety}
-            alt="Grande variedade de baterias automotivas disponíveis"
-            className="rounded-2xl shadow-lg w-full h-[280px] object-cover"
-          />
+        <div className="max-w-lg mx-auto">
 
           <div className="bg-primary-foreground/10 backdrop-blur-sm rounded-2xl border border-primary-foreground/15 overflow-hidden">
             {schedule.map((item, i) => (
