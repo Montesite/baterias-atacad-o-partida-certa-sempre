@@ -51,7 +51,7 @@ const ContactSection = () => {
           </div>
 
           <a
-            href="https://www.instagram.com/atacadao.das.bateriasc.mourao"
+            href="https://www.instagram.com/atacadao.das.bateriasc.mourao?igsh=MTczZjVhNmtzZnUxeg%3D%3D&utm_source=qr"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-card border border-border rounded-xl p-6 text-center hover:shadow-md hover:-translate-y-1 transition-all duration-300 group"
