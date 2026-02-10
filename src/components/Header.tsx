@@ -31,7 +31,7 @@ const Header = () => {
           onClick={(e) => { e.preventDefault(); handleNavClick("#inicio"); }}
           className="flex items-center gap-3"
         >
-          <img src={logo} alt="Logo Atacadão das Baterias" className="h-12 w-12 rounded-full object-cover" />
+          <img src={logo} alt="Logo Atacadão das Baterias" className="h-12 w-12 object-contain" />
           <span className="text-primary-foreground font-heading font-bold text-lg hidden sm:block">
             Atacadão das Baterias
           </span>
