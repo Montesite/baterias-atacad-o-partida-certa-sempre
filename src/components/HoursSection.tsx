@@ -22,12 +22,12 @@ const HoursSection = () => {
       />
       <div className="absolute inset-0 bg-gradient-to-b from-[hsl(215,85%,12%,0.85)] to-[hsl(215,85%,8%,0.92)]" />
 
-      <div className="relative z-10 container-site">
+      <div className="relative z-10 max-w-7xl mx-auto">
         <div
           ref={titleRef}
-          className={`text-center mb-12 duration-1000 ease-bounce transition-all ${titleVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+          className={`text-center mb-8 sm:mb-12 duration-1000 ease-bounce transition-all ${titleVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
         >
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-3 sm:mb-4">
             Horário de funcionamento
           </h2>
           <div className={`w-16 h-1 bg-secondary mx-auto rounded-full duration-900 ease-bounce transition-all delay-300 ${titleVisible ? "scale-x-100" : "scale-x-0"}`} />
@@ -41,16 +41,16 @@ const HoursSection = () => {
             {schedule.map((item, i) => (
               <div
                 key={item.days}
-                className={`flex items-center justify-between py-5 px-6 duration-700 ease-bounce transition-all ${
+                className={`flex items-center justify-between py-4 sm:py-5 px-4 sm:px-6 duration-700 ease-bounce transition-all ${
                   i < schedule.length - 1 ? "border-b border-primary-foreground/10" : ""
                 } ${cardVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"}`}
                 style={{ transitionDelay: cardVisible ? `${400 + i * 200}ms` : "0ms" }}
               >
-                <div className="flex items-center gap-3">
-                  <Clock className="text-secondary animate-float" size={20} />
-                  <span className="text-primary-foreground font-medium">{item.days}</span>
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <Clock className="text-secondary animate-float flex-shrink-0" size={18} />
+                  <span className="text-primary-foreground font-medium text-sm sm:text-base">{item.days}</span>
                 </div>
-                <span className="text-primary-foreground/80 font-heading font-semibold">{item.hours}</span>
+                <span className="text-primary-foreground/80 font-heading font-semibold text-sm sm:text-base">{item.hours}</span>
               </div>
             ))}
           </div>
