@@ -67,7 +67,7 @@ const ContactSection = () => {
               iconBg: "bg-secondary/10 group-hover:bg-secondary/20",
               iconColor: "text-secondary-foreground",
               title: "Instagram",
-              text: "@atacadao.das.bateriasc.mourao",
+              text: "Siga-nos no Instagram",
             },
           ].map((item, i) => {
             const content = (
