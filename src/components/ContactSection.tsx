@@ -50,6 +50,7 @@ const ContactSection = () => {
               title: "E-mail",
               text: "atacadaodasbaterias695@gmail.com",
               breakAll: true,
+              truncate: true,
             },
             {
               href: undefined,
@@ -78,12 +79,12 @@ const ContactSection = () => {
                 {item.html ? (
                   <p className="text-muted-foreground text-xs sm:text-sm" dangerouslySetInnerHTML={{ __html: item.html }} />
                 ) : (
-                  <p className={`text-muted-foreground text-xs sm:text-sm ${item.breakAll ? "break-all" : ""}`}>{item.text}</p>
+                  <p className={`text-muted-foreground text-xs sm:text-sm ${item.breakAll ? "break-all" : ""} ${(item as any).truncate ? "overflow-hidden text-ellipsis" : ""} max-w-full`}>{item.text}</p>
                 )}
               </>
             );
 
-            const className = `bg-card/90 backdrop-blur-sm border border-border rounded-xl p-4 sm:p-6 text-center hover:shadow-md hover:-translate-y-2 duration-500 ease-bounce transition-all group ${cardsVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-10 scale-95"}`;
+            const className = `bg-card/90 backdrop-blur-sm border border-border rounded-xl p-4 sm:p-6 text-center hover:shadow-md hover:-translate-y-2 duration-500 ease-bounce transition-all group overflow-hidden ${cardsVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-10 scale-95"}`;
 
             return item.href ? (
               <a
