@@ -97,11 +97,11 @@
 
 @layer utilities {
   .section-padding {
-    @apply py-16 md:py-24 px-4 md:px-8;
+    @apply py-12 px-4 sm:py-16 sm:px-6 md:py-20 md:px-8 lg:py-24;
   }
 
   .container-site {
-    @apply max-w-7xl mx-auto w-full;
+    @apply max-w-7xl mx-auto w-full px-4 sm:px-6 md:px-8 2xl:max-w-[1400px];
   }
 
   .ease-bounce {
@@ -114,5 +114,12 @@
 
   .duration-1000 {
     transition-duration: 1000ms;
+  }
+}
+
+/* Fix parallax on iOS/mobile - bg-fixed causes issues */
+@supports (-webkit-touch-callout: none) {
+  .bg-fixed {
+    background-attachment: scroll !important;
   }
 }
